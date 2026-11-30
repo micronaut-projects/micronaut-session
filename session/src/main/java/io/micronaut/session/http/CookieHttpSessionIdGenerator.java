@@ -23,6 +23,7 @@ import io.micronaut.session.SessionSettings;
 import jakarta.inject.Singleton;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
 /**
@@ -74,11 +75,11 @@ public class CookieHttpSessionIdGenerator {
             LOGGER.debug("cookie value: {}", id);
         }
         if (isBase64Decode()) {
-            id = new String(Base64.getDecoder().decode(id));
+            id = new String(Base64.getDecoder().decode(id), StandardCharsets.UTF_8);
         }
-        int len = id.length();
-        if (getPrefix() != null && len < getPrefix().length()) {
-            id = id.substring(getPrefix().length());
+        String prefix = getPrefix();
+        if (prefix != null && id.startsWith(prefix)) {
+            id = id.substring(prefix.length());
         }
         return id;
     }
@@ -95,7 +96,7 @@ public class CookieHttpSessionIdGenerator {
             id = getPrefix() + id;
         }
         if (isBase64Decode()) {
-            id = Base64.getEncoder().encodeToString(id.getBytes());
+            id = Base64.getEncoder().encodeToString(id.getBytes(StandardCharsets.UTF_8));
         }
         return id;
     }
