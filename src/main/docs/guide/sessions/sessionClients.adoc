@@ -1,6 +1,6 @@
 If the client is a web browser, sessions should work if cookies are enabled. However, for programmatic HTTP clients you need to propagate the session ID between HTTP calls.
 
-[.lang-java.lang-kotlin.lang-groovy]
+[.lang-java.lang-kotlin.lang-groovy.lang-scala]
 --
 For example, when invoking the `viewCart` method of the `ShoppingController` in the previous example, the HTTP client receives by default a `AUTHORIZATION_INFO` header. The following example demonstrates this:
 --
