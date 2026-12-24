@@ -5,7 +5,7 @@ If the client is a web browser, sessions should work if cookies are enabled. How
 For example, when invoking the `viewCart` method of the `ShoppingController` in the previous example, the HTTP client receives by default a `AUTHORIZATION_INFO` header. The following example demonstrates this:
 --
 
-[.lang-python]
+[.multi-language-text.lang-python]
 --
 For example, when invoking the `view_cart` method of the `ShoppingController` in the previous example, the HTTP client receives by default a `AUTHORIZATION_INFO` header. The following example demonstrates this:
 --
