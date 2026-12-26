@@ -2,10 +2,20 @@ A api:session.Session[] can be retrieved with a parameter of type api:session.Se
 
 snippet::io.micronaut.docs.session.ShoppingController[tags="imports,class,add,endclass", project-base="docs-examples/example"]
 
+[.lang-java.lang-kotlin.lang-groovy.lang-scala.lang-python]
 <1> `ShoppingController` declares a api:session.Session[] attribute named `cart`
 <2> The api:session.Session[] is declared as a method parameter
 <3> The `cart` attribute is retrieved
 <4> Otherwise a new `Cart` instance is created and stored in the session
+
+[.lang-typescript]
+<1> `ShoppingController` declares a api:session.Session[] attribute named `cart`
+<2> The api:session.Session[] is declared as a method parameter
+<3> The `cart` attribute is retrieved
+<4> A new `Cart` instance with the added item is stored in the session
+
+[.lang-typescript]
+NOTE: The objects of data classes such as `Cart` are copied between TypeScript and Java. An item added to the cart that `session.get` returns would not be in the session, so the method stores a new cart with the item each time.
 
 Note that because the api:session.Session[] is declared as a required parameter, to execute the controller action a api:session.Session[] will be created and saved to the api:session.SessionStore[].
 
