@@ -624,6 +624,31 @@ class ShoppingController {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.http.annotation.{Controller, Get, Post}
+import io.micronaut.session.Session
+import io.micronaut.session.annotation.SessionValue
+import org.jspecify.annotations.Nullable
+
+object ShoppingController:
+  private final val AttrCart = "cart" // <b class="conum">(1)</b>
+
+@Controller("/shopping")
+class ShoppingController:
+  import ShoppingController.AttrCart
+
+  @Post("/cart/{name}")
+  def addItem(session: Session, name: String): Cart = // <b class="conum">(2)</b>
+    val cart = session.get(AttrCart, classOf[Cart]).orElseGet { () =&gt; // <b class="conum">(3)</b>
+      val newCart = Cart()
+      session.put(AttrCart, newCart) // <b class="conum">(4)</b>
+      newCart
+    }
+    cart.items = cart.items :+ name
+    cart</code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -688,6 +713,14 @@ void clearCart(@Nullable Session session) {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="title">Using @Nullable with Sessions</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">@Post("/cart/clear")
+def clearCart(@Nullable session: Session): Unit =
+  Option(session).foreach(_.remove(AttrCart))</code></pre>
+</div>
+</div>
 <div class="paragraph">
 <p>The above method only injects a new <a href="../api/io/micronaut/session/Session.html">Session</a> if one already exists.</p>
 </div>
@@ -704,14 +737,14 @@ void clearCart(@Nullable Session session) {
 <div class="paragraph">
 <p>If the client is a web browser, sessions should work if cookies are enabled. However, for programmatic HTTP clients you need to propagate the session ID between HTTP calls.</p>
 </div>
-<div class="openblock lang-java lang-kotlin lang-groovy">
+<div class="openblock multi-language-text lang-java lang-kotlin lang-groovy lang-scala">
 <div class="content">
 <div class="paragraph">
 <p>For example, when invoking the <code>viewCart</code> method of the <code>ShoppingController</code> in the previous example, the HTTP client receives by default a <code>AUTHORIZATION_INFO</code> header. The following example demonstrates this:</p>
 </div>
 </div>
 </div>
-<div class="openblock lang-python">
+<div class="openblock multi-language-text lang-python">
 <div class="content">
 <div class="paragraph">
 <p>For example, when invoking the <code>view_cart</code> method of the <code>ShoppingController</code> in the previous example, the HTTP client receives by default a <code>AUTHORIZATION_INFO</code> header. The following example demonstrates this:</p>
@@ -765,6 +798,17 @@ then: "The shopping cart is present as well as a session id header"
 response.header(HttpHeaders.AUTHORIZATION_INFO) != null // <b class="conum">(2)</b>
 cart != null
 cart.items.isEmpty()</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="title">Retrieving the AUTHORIZATION_INFO header</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">var response = client.exchange(HttpRequest.GET[Any]("/shopping/cart"), classOf[Cart]) // <b class="conum">(1)</b>
+var cart = response.body
+
+assertNotNull(response.header(HttpHeaders.AUTHORIZATION_INFO)) // <b class="conum">(2)</b>
+assertNotNull(cart)
+assertTrue(cart.items.isEmpty)</code></pre>
 </div>
 </div>
 <div class="colist arabic">
@@ -824,6 +868,16 @@ response = client.exchange(HttpRequest.POST('/shopping/cart/Apple', "")
                  .header(HttpHeaders.AUTHORIZATION_INFO, sessionId), Cart) // <b class="conum">(2)</b>
                  .blockFirst()
 cart = response.body()</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="title">Sending the AUTHORIZATION_INFO header</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">val sessionId = response.header(HttpHeaders.AUTHORIZATION_INFO) // <b class="conum">(1)</b>
+
+response = client.exchange(HttpRequest.POST("/shopping/cart/Apple", "")
+  .header(HttpHeaders.AUTHORIZATION_INFO, sessionId), classOf[Cart]) // <b class="conum">(2)</b>
+cart = response.body</code></pre>
 </div>
 </div>
 <div class="colist arabic">
@@ -893,6 +947,15 @@ internal fun viewCart(@SessionValue cart: Cart?): Cart { // <b class="conum">(2)
 Cart viewCart(@SessionValue @Nullable Cart cart) { // <b class="conum">(2)</b>
     cart ?: new Cart()
 }</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="title">Using @SessionValue</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">@Get("/cart")
+@SessionValue(AttrCart) // <b class="conum">(1)</b>
+def viewCart(@SessionValue @Nullable cart: Cart): Cart = // <b class="conum">(2)</b>
+  Option(cart).getOrElse(Cart())</code></pre>
 </div>
 </div>
 <div class="colist arabic">
