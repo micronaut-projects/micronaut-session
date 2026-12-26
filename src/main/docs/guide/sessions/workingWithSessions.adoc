@@ -2,7 +2,7 @@ A api:session.Session[] can be retrieved with a parameter of type api:session.Se
 
 snippet::io.micronaut.docs.session.ShoppingController[tags="imports,class,add,endclass", project-base="docs-examples/example"]
 
-[.lang-java.lang-kotlin.lang-groovy.lang-python]
+[.lang-java.lang-kotlin.lang-groovy.lang-scala.lang-python]
 <1> `ShoppingController` declares a api:session.Session[] attribute named `cart`
 <2> The api:session.Session[] is declared as a method parameter
 <3> The `cart` attribute is retrieved
