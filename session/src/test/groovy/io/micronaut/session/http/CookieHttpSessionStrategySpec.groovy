@@ -98,6 +98,32 @@ class CookieHttpSessionStrategySpec extends Specification {
 
     }
 
+    void "test session id generator strips cookie prefix on read"() {
+        given:
+        def configuration = new HttpSessionConfiguration()
+        configuration.prefix = "foo-"
+        def generator = new CookieHttpSessionIdGenerator(configuration)
+
+        expect:
+        generator.sessionIdFromCookie(Cookie.of("SESSION", prefix + id)) == id
+
+        where:
+        id << ["1234", "a1b2-c3d4", "x"]
+    }
+
+    void "test session id generator handles short cookie without error"() {
+        given:
+        def configuration = new HttpSessionConfiguration()
+        configuration.prefix = "foo-"
+        def generator = new CookieHttpSessionIdGenerator(configuration)
+
+        expect:
+        generator.sessionIdFromCookie(Cookie.of("SESSION", value)) == value
+
+        where:
+        value << ["", "f", "fo", "fo-", "bar-1234"]
+    }
+
     protected String encode(String id) {
         new String(Base64.encoder.encode(id.bytes))
     }

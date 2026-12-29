@@ -76,9 +76,9 @@ public class CookieHttpSessionIdGenerator {
         if (isBase64Decode()) {
             id = new String(Base64.getDecoder().decode(id));
         }
-        int len = id.length();
-        if (getPrefix() != null && len < getPrefix().length()) {
-            id = id.substring(getPrefix().length());
+        String prefix = getPrefix();
+        if (prefix != null && id.startsWith(prefix)) {
+            id = id.substring(prefix.length());
         }
         return id;
     }
