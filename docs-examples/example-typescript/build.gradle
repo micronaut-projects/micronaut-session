@@ -1,0 +1,14 @@
+plugins {
+    id 'io.micronaut.build.internal.session-examples'
+    id 'io.micronaut.build.internal.typescript'
+}
+
+dependencies {
+    // The annotation processors of the TypeScript sources
+    typescriptCompiler(mnSerde.micronaut.serde.processor)
+
+    testImplementation("io.micronaut:micronaut-context-typescript")
+
+    testImplementation(mnTest.micronaut.test.junit5)
+    testRuntimeOnly(mnTest.junit.jupiter.engine)
+}
